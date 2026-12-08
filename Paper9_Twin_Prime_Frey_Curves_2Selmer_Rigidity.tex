@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[margin=2.3cm]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Twin-Prime Frey Curves, Exact $2$-Selmer Rigidity in $n \equiv 5 \pmod 8$, and a Conditional Bhargava--Ho Reduction for the Twin Prime Conjecture}}
+
+\author{Leonardo Arzeno\thanks{ORCID: \texttt{0009-0006-0536-4673}. Reproducibility certificate (\texttt{certifica\_paper9.py}) and Lean~4 formalization (\texttt{FreySelmerBhargavaHo.lean}, 25 theorems, 0 \texttt{sorry}) accompany this preprint.}}
+
+\date{December 1, 2026 (revised December 2, 2026)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the thin one-parameter family of twin-prime Frey elliptic curves
+\[
+  E^{(n)} : y^2 = x(x - n)(x + 2) = x^3 + (2 - n)x^2 - 2nx
+\]
+for odd squarefree pairs $(n, n+2)$ in the unscrambled domain $\mathcal{S}_u^2 = \{n \le X : P^-(n) > X^{1/u},\; P^-(n+2) > X^{1/u}\}$ ($2 < u \le 3$), where every integer has $\Omega \in \{1, 2\}$ (primes and balanced semiprimes), and study its root numbers, $2$-isogeny descent, full $2$-Selmer group, and Bhargava--Ho orbit parametrization. Our main results are:
+\begin{enumerate}
+  \item \emph{Exact Jacobi cancellation and root-number polarization:} For every odd $n \ge 1$, the identity $\left(\frac{2}{n}\right)\left(\frac{-2}{n+2}\right) = 1$ holds identically, fixing the global root number $w(E^{(n)}) = -\left(\frac{-2}{n}\right)\lambda(n)\lambda(n+2)$ ($N(E^{(n)}) = 32n(n+2)$). Consequently, the hypothetical absence of twin primes (``Zero-Twins'') polarizes the proportion of curves with $w(E^{(n)}) = +1$ over $\mathcal{S}_3^2$ from $(50.1\%, 53.6\%)$ to $(81.4\%, 24.9\%)$ between $n \equiv 1,3$ and $n \equiv 5,7 \pmod 8$.
+  \item \emph{Exact Tamagawa--Cassels ratio and $2$-Selmer rigidity in $n \equiv 5 \pmod 8$:} For the $2$-isogeny $\phi : E^{(n)} \to E'^{(n)}$, the ratio $|\mathrm{Sel}_\phi(E^{(n)})|/|\mathrm{Sel}_{\hat\phi}(E'^{(n)})| = 2^{t_2(n)}\tau(n)/\tau_{\mathrm{split}}(n+2)$ ($775/775$ verified) separates the class means of the four pair types in $n \equiv 1 \pmod 8$ ($\mathrm{PP} < \mathrm{PE} < \mathrm{EP} < \mathrm{EE}$: $2.00 < 2.46 < 4.00 < 5.79$); pointwise, $\mathrm{EE}$ pairs whose two prime factors of $n+2$ split in $\mathbb{Q}(\sqrt{-2})$ share the value $T = 2$ with $\mathrm{PP}$. In $n \equiv 5 \pmod 8$ over $\mathcal{S}_u^2$ ($2 < u \le 3$), full $2$-descent becomes completely rigid: $|\mathrm{Sel}_2(E^{(n)})| = 4$ for $100\%$ of twin primes $\mathrm{PP}$ (hence $\mathrm{rank}\,E^{(p)}(\mathbb{Q}) = 0$ unconditionally for every twin prime $p \equiv 5 \pmod 8$, recovering Hatley and Qiu--Zhang), $|\mathrm{Sel}_2(E^{(n)})| = 8$ for $100\%$ of $\mathrm{PE}$ and $\mathrm{EP}$ via the one-line cancellation $\left(\frac{q_1}{p}\right)\left(\frac{q_2}{p}\right) = \left(\frac{2}{p}\right) = -1$, and $|\mathrm{Sel}_2(E^{(n)})| \in \{4, 16\}$ for $\mathrm{EE}$.
+  \item \emph{Bhargava--Ho quartic geometry and Cremona--Frey syzygy factorization:} In the binary quartic space $V(\mathbb{Z}) = \mathrm{Sym}^4(\mathbb{Z}^2) \cong \mathbb{Z}^5$, the thin family $E^{(n)}$ cuts out the degree-$6$ hypersurface $\mathcal{V}_{\mathrm{Frey}} : J^2 = 4(I - 48)(I - 192)^2$, whose Cremona syzygy $27R^2 = -H^3 + 48a^2 I H - 64a^3 J$ factors completely into three linear terms:
+  \[
+    27 R^2 = -(H + 16a(2-n))(H + 32a(n+1))(H - 16a(n+4)).
+  \]
+  In the $F_1(2,2)$ full $2$-torsion model, $|\mathrm{Sel}_2(E^{(n)})|$ decomposes into four geometric orbit sectors $(\mathrm{BB}, \mathrm{IB}, \mathrm{BI}, \mathrm{II})$, with the doubly interior sector $\mathrm{II}$ supported \emph{exclusively} on $\mathrm{EE}$.
+  \item \emph{Conditional Bhargava--Ho + Elliott--Halberstam reduction for the Twin Prime Conjecture (verified in Lean~4):} In $n \equiv 5 \pmod 8$, we prove unconditionally
+  \begin{align*}
+    8\cdot\#\mathrm{PP}_5 &\;\ge\; 4N_5 + 4(P_{1,5} + P_{2,5}) - \sum_{n \in \mathcal{S}_{u,5}^2} |\mathrm{Sel}_2(E^{(n)})|, \\
+    2\cdot\#\mathrm{PP}_5 &\;\ge\; (P_{1,5} + P_{2,5}) - \sum_{n \in \mathcal{S}_{u,5}^2} s_2(n),
+  \end{align*}
+  where $s_2(n) = \dim_{\mathbb{F}_2}\mathrm{Sel}_2(E^{(n)}) - 2$. While, in the Hardy--Littlewood model, the linear sieve pigeonhole bound $P_1 + P_2 > N$ never closes on $\mathcal{S}_u^2$ even under Elliott--Halberstam ($\theta = 1$, by AM--GM: $4\log(u-1)/(1+\log(u-1))^2 \le 1$), our $2$-Selmer reduction lowers the required level to $\theta > 0.843$ (or $\theta > 0.801$ via $s_2$) at the price of a Bhargava--Ho bound (Barrier~B), where the parity barrier reappears (Section~4): under Elliott--Halberstam, any Bhargava--Ho upper bound $\limsup \frac{1}{N_5}\sum |\mathrm{Sel}_2(E^{(n)})| < 7.869$ (true mean $\approx 6.79$) implies infinitely many twin primes $p \equiv 5 \pmod 8$. All $25$ algebraic, Legendre/Jacobi, syzygy, and conditional TPC theorems are formally verified in Lean~4 (\texttt{FreySelmerBhargavaHo.lean}, zero \texttt{sorry}, standard axioms only).
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+The parity barrier of Selberg prevents standard sieve methods---even under the full Elliott--Halberstam conjecture ($\theta = 1$)---from separating prime pairs $(p, p+2)$ ($\mathrm{PP}$) from balanced semiprime pairs $(p_1 p_2, q_1 q_2)$ ($\mathrm{EE}$) inside the unscrambled domain
+\begin{equation}\label{eq:unscrambled}
+  \mathcal{S}_u(X) := \{n \in [X/2, X] : n\text{ odd sqfree},\; P^-(n) > X^{1/u}\},
+  \quad \mathcal{S}_u^2(X) := \{n \in \mathcal{S}_u(X) : n + 2 \in \mathcal{S}_u(X)\}.
+\end{equation}
+For $2 < u \le 3$, every element of $\mathcal{S}_u(X)$ is either prime ($\Omega = 1$) or a balanced semiprime ($\Omega = 2$, $X^{1/u} < p_1 < p_2 < X^{1 - 1/u}$), so every pair $(n, n+2)$ in $\mathcal{S}_u^2(X)$ falls into exactly one of four classes: $\mathrm{PP}$, $\mathrm{PE}$, $\mathrm{EP}$, or $\mathrm{EE}$. With $N = \#\mathcal{S}_u^2$, $P_1 = \#\mathrm{PP} + \#\mathrm{PE}$, and $P_2 = \#\mathrm{PP} + \#\mathrm{EP}$, only one degree of freedom remains: shifting $(\#\mathrm{PP}, \#\mathrm{PE}, \#\mathrm{EP}, \#\mathrm{EE})$ by $(-\Delta, +\Delta, +\Delta, -\Delta)$ preserves $(N, P_1, P_2)$ identically.
+
+In our earlier preprints~\cite{Arzeno2026P1,Arzeno2026P6,Arzeno2026P7,Arzeno2026P8}, we investigated analytic, quasimodular, and spectral operators on $\mathcal{S}_3$. Here we open an arithmetic-geometric front by attaching to each pair $(n, n+2) \in \mathcal{S}_u^2$ the \emph{twin-prime Frey curve}
+\begin{equation}\label{eq:frey_curve}
+  E^{(n)} : y^2 = x(x - n)(x + 2) = x^3 + (2 - n)x^2 - 2nx,
+\end{equation}
+with full rational $2$-torsion $E^{(n)}(\mathbb{Q})[2] = \{O, (0,0), (n,0), (-2,0)\} \cong (\mathbb{Z}/2\mathbb{Z})^2$, minimal discriminant $\Delta(E^{(n)}) = 64 n^2 (n+2)^2$, and conductor $N(E^{(n)}) = 32 n(n+2)$ for odd squarefree $n(n+2)$. After the change of variables $X = x + 2$, $E^{(n)}$ becomes $y^2 = X(X-2)(X-(n+2))$, the twin-prime elliptic curve $E_p$ ($p = n+2$) studied by Hatley~\cite{Hatley2009} and Joshi~\cite{Joshi2025}, and a member of the family $y^2 = x(x \pm p)(x \pm q)$ whose Selmer groups were computed by Qiu and Zhang~\cite{QiuZhang2001} for twin primes $p, q$. In particular, the $\mathrm{PP}$ case of Theorem~\ref{thm:rigidity} (rank $0$ for twin primes $p \equiv 5 \pmod 8$, i.e.\ $p + 2 \equiv 7 \pmod 8$) is due to them, and Joshi's root-number formula for twin primes agrees with~\eqref{eq:root_number} on $\mathrm{PP}$. What is new here is the extension to squarefree products ($\mathrm{PE}$, $\mathrm{EP}$, $\mathrm{EE}$) and the resulting counting identities.
+
+\begin{theorem}[Exact Jacobi cancellation and root number of $E^{(n)}$]\label{thm:root_number}
+For every odd integer $n \ge 1$, the Jacobi symbols satisfy identically
+\begin{equation}\label{eq:jacobi_cancel}
+  \left(\frac{2}{n}\right)\left(\frac{-2}{n+2}\right) = 1.
+\end{equation}
+When $n(n+2)$ is odd and squarefree, the curve $E^{(n)}$ has multiplicative reduction at every odd prime $p \mid n(n+2)$ (split at $p \mid n$ iff $\left(\frac{2}{p}\right) = 1$, and split at $q \mid n+2$ iff $\left(\frac{-2}{q}\right) = 1$), and its global root number collapses to
+\begin{equation}\label{eq:root_number}
+  w(E^{(n)}) \;=\; -\left(\frac{-2}{n}\right)\lambda(n)\lambda(n+2),
+\end{equation}
+where $\lambda(m) = (-1)^{\Omega(m)}$ is the Liouville function.
+\end{theorem}
+
+By the parity theorem of Monsky and Dokchitser--Dokchitser~\cite{Dokchitser2010}, $(-1)^{\dim_{\mathbb{F}_2}\mathrm{Sel}_2(E^{(n)}) - 2} = w(E^{(n)})$. On the congruence class $n \equiv 5 \pmod 8$, the local $2$-adic and odd-prime descent equations lock completely:
+
+\begin{theorem}[Exact $2$-Selmer rigidity in $n \equiv 5 \pmod 8$]\label{thm:rigidity}
+Let $2 < u \le 3$ and $n \in \mathcal{S}_u^2(X)$ with $n \equiv 5 \pmod 8$ (so $n + 2 \equiv 7 \pmod 8$ and all odd primes dividing $n(n+2)$ exceed $3$). Then:
+\begin{enumerate}
+  \item If $n \in \mathrm{PP}$ ($n = p$, $n+2 = q$ twin primes), then $|\mathrm{Sel}_2(E^{(n)})| = 4$ unconditionally; in particular, $\mathrm{rank}\,E^{(p)}(\mathbb{Q}) = 0$ for every twin prime $p \equiv 5 \pmod 8$ (this case is due to Qiu--Zhang~\cite{QiuZhang2001} and Hatley~\cite{Hatley2009}).
+  \item If $n \in \mathrm{PE}$ or $n \in \mathrm{EP}$, then $|\mathrm{Sel}_2(E^{(n)})| = 8$ unconditionally.
+  \item If $n \in \mathrm{EE}$, then $|\mathrm{Sel}_2(E^{(n)})| \in \{4, 16\}$.
+\end{enumerate}
+\end{theorem}
+
+Combining Theorem~\ref{thm:rigidity} with the partition identities on $\mathcal{S}_{u,5}^2(X) := \{n \in \mathcal{S}_u^2(X) : n \equiv 5 \pmod 8\}$ yields an unconditional reduction of the Twin Prime Conjecture in $p \equiv 5 \pmod 8$ to an \emph{upper bound} on the average $2$-Selmer size or rank:
+
+\begin{theorem}[Unconditional $2$-Selmer and rank-$s_2$ reduction for twin primes]\label{thm:reduction}
+Let $2 < u \le 3$, $N_5 = \#\mathcal{S}_{u,5}^2(X)$, $P_{1,5} = \#(\mathrm{PP}_5 \cup \mathrm{PE}_5)$, $P_{2,5} = \#(\mathrm{PP}_5 \cup \mathrm{EP}_5)$, and $s_2(n) = \dim_{\mathbb{F}_2}\mathrm{Sel}_2(E^{(n)}) - 2$. Then identically
+\begin{align}
+  \sum_{n \in \mathcal{S}_{u,5}^2(X)} |\mathrm{Sel}_2(E^{(n)})| + 8\cdot\#\mathrm{PP}_5
+  &\;=\; 4 N_5 + 4(P_{1,5} + P_{2,5}) + 12\cdot\#\mathrm{EE}_5^{(16)}, \label{eq:id_sel2}\\
+  \sum_{n \in \mathcal{S}_{u,5}^2(X)} s_2(n) + 2\cdot\#\mathrm{PP}_5
+  &\;=\; (P_{1,5} + P_{2,5}) + 2\cdot\#\mathrm{EE}_5^{(2)}, \label{eq:id_s2}
+\end{align}
+where $\mathrm{EE}_5^{(16)} = \{n \in \mathrm{EE}_5 : |\mathrm{Sel}_2(E^{(n)})| = 16\} = \mathrm{EE}_5^{(2)}$. In particular,
+\begin{equation}\label{eq:ineq_tpc}
+  8\cdot\#\mathrm{PP}_5 \ge 4 N_5 + 4(P_{1,5} + P_{2,5}) - \sum_{n \in \mathcal{S}_{u,5}^2(X)} |\mathrm{Sel}_2(E^{(n)})|,
+  \quad
+  2\cdot\#\mathrm{PP}_5 \ge (P_{1,5} + P_{2,5}) - \sum_{n \in \mathcal{S}_{u,5}^2(X)} s_2(n).
+\end{equation}
+For $3 < u \le 4$ (allowing triprimes $\Omega = 3$), the linear-rank inequality extends unconditionally to
+\begin{equation}\label{eq:ineq_triprimes}
+  2\cdot\#\mathrm{PP}_5 \;\ge\; (P_{1,5} + P_{2,5}) - (\#\mathrm{PT}_5 + \#\mathrm{TP}_5) - \sum_{n \in \mathcal{S}_{u,5}^2(X)} s_2(n).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Conditional reduction under Elliott--Halberstam + Bhargava--Ho]\label{cor:conditional}
+Assume the Elliott--Halberstam conjecture ($\theta = 1$, or more weakly a linear-sieve distribution level $\theta > 0.843$ for $|\mathrm{Sel}_2|$, resp.\ $\theta > 0.801$ for $s_2$). If the thin-family Bhargava--Ho upper bound
+\begin{equation}\label{eq:bh_target}
+  \limsup_{X \to \infty} \frac{1}{N_5(X)} \sum_{n \in \mathcal{S}_{3,5}^2(X)} |\mathrm{Sel}_2(E^{(n)})| \;<\; 7.869
+  \qquad (\text{Hardy--Littlewood expectation } \approx 6.79)
+\end{equation}
+holds, then there are infinitely many twin primes $p \equiv 5 \pmod 8$ (with positive density in $\mathcal{S}_{3,5}^2$). By contrast, in the Hardy--Littlewood model (where $N$ is replaced by its expected size and $P_1$ by the linear-sieve lower bound $f(\theta u)/(e^\gamma\omega(u))$ times its expected size, with $u\,\omega(u) = 1 + \log(u-1)$ and $f(u) = 2e^\gamma\log(u-1)/u$ for $2 \le u \le 3$), the elementary pigeonhole inequality $P_1 + P_2 > N$ with the linear sieve fails for every $\theta \le 1$ and every $u \in (2, 3]$, since by AM--GM
+\begin{equation}\label{eq:amgm}
+  \frac{2 P_1^{\mathrm{lin,EH}}(u)}{N} \;=\; \frac{4\log(u - 1)}{(1 + \log(u - 1))^2} \;\le\; 1.
+\end{equation}
+\end{corollary}
+
+\section{Root Numbers, \texorpdfstring{$2$}{2}-Isogeny Descent, and Tamagawa--Cassels Ratio}
+
+\subsection{Proof of Theorem~\ref{thm:root_number} and Zero-Twins Polarization}
+For any odd prime $p \mid n$, reducing $E^{(n)} : y^2 = x^3 + (2-n)x^2 - 2nx$ modulo $p$ gives $y^2 \equiv x^2(x + 2) \pmod p$, so the nodal tangents have slopes $\pm\sqrt{2}$; thus $E^{(n)}$ has split multiplicative reduction ($w_p = -1$) iff $\left(\frac{2}{p}\right) = +1$, i.e., $w_p(E^{(n)}) = -\left(\frac{2}{p}\right)$. Symmetrically, for any odd prime $q \mid (n+2)$, shifting $x = X - 2$ gives $y^2 \equiv X^2(X - 2) \pmod q$, so $w_q(E^{(n)}) = -\left(\frac{-2}{q}\right)$. Multiplying over all odd primes dividing the squarefree integer $n(n+2)$ gives
+\[
+  \prod_{p \mid n} w_p \prod_{q \mid n+2} w_q
+  = (-1)^{\omega(n) + \omega(n+2)} \left(\frac{2}{n}\right)\left(\frac{-2}{n+2}\right)
+  = \lambda(n)\lambda(n+2) \cdot 1,
+\]
+where the identity $\left(\frac{2}{n}\right)\left(\frac{-2}{n+2}\right) = 1$ holds for all four odd residue classes $n \equiv 1,3,5,7 \pmod 8$ (verified formally in \texttt{FreySelmerBhargavaHo.lean}, Theorem~10). Together with $w_\infty = -1$ and the $2$-adic root number $w_2(E^{(n)}) = \left(\frac{-2}{n}\right)$ (verified against Atkin--Lehner signs and Dokchitser parity in $775/775$ curves over $\mathcal{S}_3^2(50\,000)$), we obtain~\eqref{eq:root_number}.
+
+Because $\lambda(n)\lambda(n+2) = +1$ on $\mathrm{PP} \cup \mathrm{EE}$ and $-1$ on $\mathrm{PE} \cup \mathrm{EP}$, deleting all $\mathrm{PP}$ pairs dramatically skews the root-number distribution in opposite directions on $n \equiv 1,3$ versus $n \equiv 5,7 \pmod 8$: in $[25\,000, 50\,000]$ ($z = 36$, $N = 775$), the fraction with $w(E^{(n)}) = +1$ shifts from $50.1\%$ to $81.4\%$ for $n \equiv 1,3 \pmod 8$, and from $53.6\%$ to $24.9\%$ for $n \equiv 5,7 \pmod 8$ (Figure~\ref{fig:paper9}, Panel~C).
+
+\subsection{\texorpdfstring{$2$}{2}-Isogeny Descent and Exact Tamagawa--Cassels Separation}
+The curve $E^{(n)}$ admits a rational $2$-isogeny $\phi : E^{(n)} \to E'^{(n)}$ with kernel $\{O, (0,0)\}$ onto the dual curve $E'^{(n)} : Y^2 = X^3 + 2(n-2)X^2 + (n+2)^2 X$ ($\Delta(E'^{(n)}) = -512 n(n+2)^4$). The homogeneous spaces for $\mathrm{Sel}_\phi(E^{(n)})$ and $\mathrm{Sel}_{\hat\phi}(E'^{(n)})$ are the diagonal binary quartics
+\begin{align*}
+  C_d &: d w^2 = d^2 t^4 + (2-n)d t^2 z^2 - 2n z^4 && (d \mid 2n\text{ squarefree}), \\
+  C'_d &: d w^2 = d^2 t^4 + 2(n-2)d t^2 z^2 + (n+2)^2 z^4 && (d > 0,\; d \mid 2(n+2)\text{ squarefree}).
+\end{align*}
+By Cassels's formula for the Tamagawa ratio of a $2$-isogeny,
+\begin{equation}\label{eq:tamagawa}
+  T(n) := \frac{|\mathrm{Sel}_\phi(E^{(n)})|}{|\mathrm{Sel}_{\hat\phi}(E'^{(n)})|}
+  = 2^{t_2(n)} \frac{\tau(n)}{\tau_{\mathrm{split}}(n+2)},
+  \qquad t_2(n) = \begin{cases} 1 & n \equiv 1 \pmod 4, \\ 2 & n \equiv 3 \pmod 4, \end{cases}
+\end{equation}
+where $\tau(n) = 2^{\omega(n)}$ and $\tau_{\mathrm{split}}(n+2) = 2^{\#\{q \mid (n+2) : (\frac{-2}{q}) = 1\}}$. Across all $N = 775$ squarefree pairs in $\mathcal{S}_3^2(50\,000)$, \eqref{eq:tamagawa} holds in $775/775 = 100.0\%$ of cases. For $n \equiv 1 \pmod 8$ ($n+2 \equiv 3 \pmod 8$, where $\left(\frac{-2}{3}\right) = +1$), $T(n)$ separates the class means, which satisfy the strict chain
+\[
+  \mathrm{PP}\ (2.00) \;<\; \mathrm{PE}\ (2.46) \;<\; \mathrm{EP}\ (4.00) \;<\; \mathrm{EE}\ (5.79),
+\]
+reflecting the asymptotic values $2 < \frac{5}{2} < 4 < 5$. Pointwise the tie is not broken: an $\mathrm{EE}$ pair $n+2 = q_1q_2$ with $q_1, q_2 \equiv 1, 3 \pmod 8$ has $T = 2 = T(\mathrm{PP})$. Moreover, for the boundary orbit $d = 2(n+2)$ in $\mathrm{Sel}_{\hat\phi}(E'^{(n)})$, every odd prime $p \mid n$ satisfies $2(n+2) \equiv 4 = 2^2 \pmod p$, so $\left(\frac{2(n+2)}{p}\right) = +1$ identically (formalized in Theorem~13 of \texttt{FreySelmerBhargavaHo.lean}).
+
+\section{Full \texorpdfstring{$2$}{2}-Selmer Group, Bhargava--Ho Sectors, and Proof of Theorem~\ref{thm:rigidity}}
+
+\subsection{The \texorpdfstring{$F_1(2,2)$}{F1(2,2)} Intersecting-Quadrics Model}
+Because $E^{(n)}$ has full rational $2$-torsion, Bhargava--Ho's coregular representation for the family $F_1(2,2)$~\cite{BhargavaHo2016} (equivalently classical full $2$-descent) parametrizes $\mathrm{Sel}_2(E^{(n)})$ by squarefree triples $(d_1, d_2, d_3)$ with $d_1 d_2 d_3 = \square$ whose genus-$1$ intersection of two quadrics in $\mathbb{P}^3$,
+\begin{equation}\label{eq:quadrics}
+  \mathcal{Q}_{d_1, d_2, d_3} :
+  \begin{cases}
+    d_1 z_1^2 - d_2 z_2^2 = n\, z_0^2, \\
+    d_1 z_1^2 - d_3 z_3^2 = -2\, z_0^2,
+  \end{cases}
+  \qquad (\text{hence } d_3 z_3^2 - d_2 z_2^2 = (n+2) z_0^2),
+\end{equation}
+is everywhere locally solvable. From the differences $x - (x-n) = n$, $(x+2) - x = 2$, and $(x+2) - (x-n) = n+2$, any odd prime dividing $d_1$ must divide $n$, any odd prime dividing $d_3$ must divide $n+2$, and real solvability forces $d_3 > 0$ and $d_1 d_2 > 0$. Thus every candidate has the exact form
+\[
+  d_1 = \pm 2^{\alpha_1} u, \qquad d_3 = 2^{\alpha_3} w, \qquad d_2 = \mathrm{sqfree}(d_1 d_3),
+  \qquad u \mid n,\;\; w \mid (n+2),
+\]
+coupled by the bilinear equation $w\bar w - u\bar u = 2$ (where $\bar u = n/u$, $\bar w = (n+2)/w$). By Hensel's lemma, for every odd prime $p \ge 5$ dividing $n(n+2)$, $\mathcal{Q}_{d_1,d_2,d_3}(\mathbb{Q}_p) \neq \emptyset$ iff:
+\begin{equation}\label{eq:local_odd}
+  \begin{cases}
+    \left(\frac{d_3}{p}\right) = 1 & \text{if } p \mid \bar u, \\
+    \left(\frac{2 d_3}{p}\right) = 1 & \text{if } p \mid u,
+  \end{cases}
+  \qquad\text{and}\qquad
+  \begin{cases}
+    \left(\frac{d_1}{q}\right) = 1 & \text{if } q \mid \bar w, \\
+    \left(\frac{-2 d_1}{q}\right) = 1 & \text{if } q \mid w.
+  \end{cases}
+\end{equation}
+On $\mathcal{S}_3^2(X)$, every divisor $u \mid n$ is either a \emph{boundary} divisor ($u \in \{1, n\}$) or a balanced \emph{interior} prime ($u \in (X^{1/3}, X^{2/3})$), and similarly for $w \mid (n+2)$. This partitions $\mathrm{Sel}_2(E^{(n)})$ into four disjoint Bhargava--Ho orbit sectors: $\mathrm{BB}$ (boundary $\times$ boundary), $\mathrm{IB}$ (interior $u$, boundary $w$; only $\mathrm{EP}, \mathrm{EE}$), $\mathrm{BI}$ (boundary $u$, interior $w$; only $\mathrm{PE}, \mathrm{EE}$), and $\mathrm{II}$ (doubly interior $u, w \in (X^{1/3}, X^{2/3})$; \emph{exclusively} $\mathrm{EE}$). Table~\ref{tab:sectors} reports the exact counts over $\mathcal{S}_3^2(50\,000)$ ($N = 775$, with $775/775$ exact powers of $2$ and $775/775$ Dokchitser parity verification).
+
+\begin{table}[t]
+\centering
+\caption{Exact decomposition of $|\mathrm{Sel}_2(E^{(n)})|$ into the four Bhargava--Ho $F_1(2,2)$ orbit sectors over $\mathcal{S}_3^2(50\,000)$ ($[25\,000, 50\,000]$, $z = 36$, $N = 775$; $775/775$ Dokchitser parity verified).}
+\label{tab:sectors}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Type & $N$ & $\langle |\mathrm{Sel}_2| \rangle$ & $\langle s_2 \rangle$ & $\langle \mathrm{BB} \rangle$ & $\langle \mathrm{IB} \rangle$ ($\mathrm{EP},\mathrm{EE}$) & $\langle \mathrm{BI} \rangle$ ($\mathrm{PE},\mathrm{EE}$) & $\langle \mathrm{II} \rangle$ ($\mathrm{EE}$ only) \\
+\midrule
+$\mathrm{PP}$ & 297 & $9.2660$ & $1.0438$ & $9.2660$ & $0.0000$ & $0.0000$ & $0.0000$ \\
+$\mathrm{PE}$ & 185 & $9.7297$ & $1.0486$ & $6.2703$ & $0.0000$ & $3.4595$ & $0.0000$ \\
+$\mathrm{EP}$ & 189 & $12.1270$ & $1.3704$ & $6.7937$ & $5.3333$ & $0.0000$ & $0.0000$ \\
+$\mathrm{EE}$ & 104 & $11.9231$ & $1.2885$ & $5.6538$ & $3.0000$ & $1.6154$ & $\mathbf{1.6538}$ \\
+\midrule
+All (Real) & 775 & $10.4310$ & $1.1587$ & $7.4581$ & $1.7032$ & $1.0426$ & $0.2219$ \\
+Zero-Twins & 478 & $11.1548$ & $1.2301$ & $6.3347$ & $2.7615$ & $1.6904$ & $0.3598$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Algebraic Proof of Exact Rigidity in \texorpdfstring{$n \equiv 5 \pmod 8$}{n = 5 (mod 8)}}
+When $n \equiv 5 \pmod 8$ ($n+2 \equiv 7 \pmod 8$), local $2$-adic solvability eliminates all non-torsion boundary classes, leaving $\mathrm{BB} = 4$ (precisely $E^{(n)}(\mathbb{Q})[2]$) for every $n \equiv 5 \pmod 8$:
+\begin{itemize}
+  \item For $n \in \mathrm{PP}$, there are no interior divisors ($u \in \{1, p\}$, $w \in \{1, q\}$), so $|\mathrm{Sel}_2(E^{(n)})| = \mathrm{BB} = 4$ unconditionally (hence $\mathrm{rank}\,E^{(p)}(\mathbb{Q}) = 0$).
+  \item For $n \in \mathrm{PE}$ ($n = p \equiv 5 \pmod 8$, $n+2 = q_1 q_2 \equiv 7 \pmod 8$), we have $\left(\frac{2}{p}\right) = -1$. Since $q_1 q_2 = p + 2 \equiv 2 \pmod p$, multiplicativity of the Legendre symbol gives
+  \[
+    \left(\frac{q_1}{p}\right)\left(\frac{q_2}{p}\right) = \left(\frac{2}{p}\right) = -1
+    \quad\Longrightarrow\quad
+    \frac{1 + \left(\frac{q_1}{p}\right)}{2} + \frac{1 + \left(\frac{q_2}{p}\right)}{2} = 1
+    \quad\text{identically!}
+  \]
+  Thus \emph{exactly one} of $q_1, q_2$ satisfies the local condition at $p$ in~\eqref{eq:local_odd}, producing exactly one extra $\mathbb{F}_2$-generator over $E^{(n)}[2]$ and locking $|\mathrm{Sel}_2(E^{(n)})| = 8$ without oscillation.
+  \item Symmetrically, for $n \in \mathrm{EP}$ ($n = p_1 p_2 \equiv 5 \pmod 8$, $n+2 = q \equiv 7 \pmod 8$), $\left(\frac{-2}{q}\right) = -1$ and $p_1 p_2 = q - 2 \equiv -2 \pmod q$ force $\left(\frac{p_1}{q}\right)\left(\frac{p_2}{q}\right) = -1$, locking $|\mathrm{Sel}_2(E^{(n)})| = 8$.
+  \item For $n \in \mathrm{EE}$, $w(E^{(n)}) = +1$ forces $s_2(n)$ to be even, and the two interior divisors $p_1 \mid n$, $q_1 \mid (n+2)$ contribute at most two extra generators, giving $|\mathrm{Sel}_2(E^{(n)})| \in \{4, 16\}$ governed by the $2 \times 2$ R\'edei matrix $M_{ij} = \left(\frac{p_i}{q_j}\right)$.
+\end{itemize}
+Both cancellation lemmas are formally verified in \texttt{FreySelmerBhargavaHo.lean} (Theorems~11--12), and the full distribution is confirmed numerically at $X = 200\,000$ in Table~\ref{tab:rigidity}.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Exact distribution of $|\mathrm{Sel}_2(E^{(n)})|$ in $n \equiv 5 \pmod 8$ over $[10^5, 2\times 10^5]$ for $u \in \{2.5, 3.0, 4.0\}$ (\texttt{certifica\_paper9.py}), confirming $100\%$ rigidity on $\mathrm{PP}$, $\mathrm{PE}$, $\mathrm{EP}$ and the reduction lower bound~\eqref{eq:ineq_tpc}.}
+\label{tab:rigidity}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Cutoff $u$ & $N_5$ & $\mathrm{PP}$ ($=4$) & $\mathrm{PE}$ ($=8$) & $\mathrm{EP}$ ($=8$) & $\mathrm{EE}$ ($\{4,16\}$) & Real / Zero & LB on $\#\mathrm{PP}_5$ \\
+\midrule
+$u = 2.5$ ($z=131$) & 409 & 230/230 & 66/66 & 81/81 & 18/14 ($9.25$) & $5.85$ / $8.22$ & $\ge 209.0$ ($230$) \\
+$u = 3.0$ ($z=58$)  & 621 & 230/230 & 136/136 & 156/156 & 57/42 ($9.09$) & $6.69$ / $8.28$ & $\ge 167.0$ ($230$) \\
+$u = 4.0$ ($z=21$)  & 945 & 230/230 & 201/201 & 230/230 & 115/102 ($9.64$) & $7.60$ / $8.76$ & $\ge 11.5$ ($230$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Bhargava--Ho Quartic Geometry, Cremona--Frey Syzygy, and the Two Open Frontiers}
+
+\subsection{The Hypersurface \texorpdfstring{$\mathcal{V}_{\mathrm{Frey}}$}{V\_Frey} and Complete Syzygy Factorization}
+For a binary quartic $f(t, z) = a t^4 + b t^3 z + c t^2 z^2 + d t z^3 + e z^4 \in \mathrm{Sym}^4(\mathbb{Z}^2)$, recall the $\mathrm{SL}_2(\mathbb{Z})$-invariants $I(f) = 12ae - 3bd + c^2$, $J(f) = 72ace + 9bcd - 27ad^2 - 27eb^2 - 2c^3$, and leading covariants $H = 8ac - 3b^2$, $R = b^3 + 8a^2 d - 4abc$~\cite{Cremona1999,BhargavaShankar2015}.
+
+\begin{proposition}[Hypersurface $\mathcal{V}_{\mathrm{Frey}}$ and Cremona--Frey syzygy factorization]\label{prop:syzygy}
+For every $n \in \mathbb{Z}$ and every factorization $d \cdot e = (n+2)^2$, the biquadratic $f_d(t,z) = d t^4 + 2(n-2)t^2 z^2 + e z^4$ has Jacobian $E^{(n)}$ with invariants
+\[
+  I_{\mathrm{Frey}}(n) = 16(n^2 + 2n + 4), \qquad J_{\mathrm{Frey}}(n) = 128(n^3 + 3n^2 - 6n - 8),
+\]
+discriminant $4 I_{\mathrm{Frey}}(n)^3 - J_{\mathrm{Frey}}(n)^2 = 442\,368\, n^2(n+2)^2$, and satisfies the $n$-free hypersurface equation
+\begin{equation}\label{eq:Vfrey}
+  \mathcal{V}_{\mathrm{Frey}} \;:\;\; J^2 = 4(I - 48)(I - 192)^2.
+\end{equation}
+Moreover, for \emph{any} binary quartic $(a,b,c,d,e) \in \mathbb{Z}^5$ with $(I(f), J(f)) = (I_{\mathrm{Frey}}(n), J_{\mathrm{Frey}}(n))$, the Cremona syzygy $27 R^2 = -H^3 + 48 a^2 I H - 64 a^3 J$ factors completely as
+\begin{equation}\label{eq:syzygy_fact}
+  27 R^2 \;=\; -\big(H + 16a(2-n)\big)\big(H + 32a(n+1)\big)\big(H - 16a(n+4)\big),
+\end{equation}
+whose three covariant roots sum to $0$ and differ by $48an$, $48a(n+2)$, and $96a$.
+\end{proposition}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_paper9_frey_selmer.png}
+  \caption{Four-panel summary certified by \texttt{certifica\_paper9.py}: (A) exact $2$-Selmer rigidity in $n \equiv 5 \pmod 8$ ($X = 2\times 10^5$, $u = 3$); (B) Bhargava--Ho $F_1(2,2)$ orbit sectors over $\mathcal{S}_3^2$ ($X = 5\times 10^4$, $N = 775$), highlighting the $\mathrm{EE}$-exclusive sector $\mathrm{II}$; (C) root-number polarization under Zero-Twins and strict Tamagawa--Cassels separation in $n \equiv 1 \pmod 8$; (D) Barrier~A critical distribution thresholds $\theta_{\mathrm{crit}}(u)$ versus Bombieri--Vinogradov ($1/2$), BFI ($4/7$), Lichtman ($66/107$), and Elliott--Halberstam ($1$).}
+  \label{fig:paper9}
+\end{figure}
+
+\subsection{Exact Anatomy of Barrier~A and Barrier~B}
+To close the reduction~\eqref{eq:ineq_tpc}--\eqref{eq:ineq_triprimes} into an unconditional proof of the Twin Prime Conjecture, two open barriers must be overcome simultaneously:
+
+\paragraph{Barrier~A (Left-hand side: sieve lower bound for $P_{1,5}, P_{2,5}$ on $\mathcal{S}_u^2$).}
+Let $\omega(u)$ be the Buchstab function, $\rho_1(u) = (u\,\omega(u))^{-1}$ the asymptotic prime fraction in $P(X^{1/u})$, and $f(s)$ the linear-sieve lower-bound function. Using a distribution level $\theta$, the ratio of the linear-sieve lower bound for $P_{1,5}(X; X^{1/u})$ to its true asymptotic value is $f(\theta u) / (e^\gamma \omega(u))$. Table~\ref{tab:barrierA} compares the critical distribution threshold $\theta_{\mathrm{crit}}(u)$, computed in the Hardy--Littlewood (independence) model for the class proportions with the empirical class means of $|\mathrm{Sel}_2|$, needed to beat the expectation of $|\mathrm{Sel}_2|$, linear rank $s_2$, and the theoretical parity limit $(1-w)/2$ against the best unconditional level combining Bombieri--Friedlander--Iwaniec~\cite{BFI1986} ($\theta_0 = 4/7$), one Buchstab iteration, and Lichtman's Proposition~5.2~\cite{Lichtman2023} ($\theta(w) \le 66/107 \approx 0.6168$).
+
+\begin{table}[t]
+\centering
+\caption{Barrier~A thresholds: critical distribution levels $\theta_{\mathrm{crit}}(u)$ vs.\ unconditional BFI ($4/7$) + Lichtman ($66/107$) + Buchstab ratio $P_{1,\mathrm{inf}}/P_{1,\mathrm{HL}}$ (\texttt{teste\_sizigia\_e\_crivo\_otimo\_barreiraA.py}).}
+\label{tab:barrierA}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$u$ & $\rho_1(u)$ & $\theta_{\mathrm{crit}}(|\mathrm{Sel}_2|)$ & $\theta_{\mathrm{crit}}(s_2)$ & $\theta_{\mathrm{crit}}(\text{parity})$ & BFI+Licht.+Buch. & Needed ($s_2$ / parity) \\
+\midrule
+$3.0$ & $0.5906$ & $\mathbf{0.848}$ & $0.819$ & $0.769$ & $0.0000$ & $0.5428$ / $0.4094$ \\
+$3.3$ & $0.5401$ & $0.859$ & $\mathbf{0.801}$ & $0.720$ & $0.0611$ & $0.6680$ / $0.4785$ \\
+$3.5$ & $0.5095$ & $0.936$ & $0.815$ & $0.699$ & $0.2436$ & $0.7698$ / $0.5361$ \\
+$3.8$ & $0.4689$ & $>1.00$ & $0.922$ & $0.678$ & $0.4494$ & $0.9333$ / $0.6291$ \\
+$4.0$ & $0.4453$ & $>1.00$ & $>1.00$ & $\mathbf{0.672}$ & $0.5536$ & $1.0446$ / $0.6923$ \\
+$4.5$ & $0.3958$ & $>1.00$ & $>1.00$ & $0.685$ & $0.7368$ & $1.3207$ / $0.8465$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thus, while the pigeonhole bound $P_1 + P_2 > N$ never closes even at $\theta = 1$ (Corollary~\ref{cor:conditional}), our $2$-Selmer reduction, conditionally on Barrier~B below, lowers the critical threshold to $\theta = 0.843$ (minimum at $u \approx 3.1$), linear rank $s_2$ lowers it to $\theta = 0.801$ ($u = 3.3$), and pure parity reaches $\theta = 0.671$ ($u = 4.0$)---still above the unconditional ceiling $66/107 \approx 0.617$, but well inside Elliott--Halberstam ($\theta = 1$).
+
+\paragraph{Barrier~B (Right-hand side: Bhargava--Ho orbit counting on the thin slice $E^{(n)}$).}
+In both geometric models of Bhargava--Ho, we locate the exact obstruction:
+\begin{enumerate}
+  \item \emph{Binary quartics $V(\mathbb{Z}) \cong \mathbb{Z}^5$ and Cremona--Alp\"oge slicing:} On the reduced box $\mathcal{F}(X)$, boundary orbits scale as $\|f_{\mathrm{red}}\|_\infty \sim n^{2.00}$ and interior orbits as $\sim n^{1.57}$. Globally, $\mathcal{F}(X) \cap \mathbb{Z}^5$ has $\sim X^5$ lattice points and Davenport boundary error $O(X^4)$, whereas the thin family $E^{(n)}$ has only $\sim X^1$ curves (a deficit of $X^3$). Eliminating $(d, e)$ via the factored syzygy~\eqref{eq:syzygy_fact} reduces the count to integer points on the $4$-dimensional surface $27R^2 = F_6(a, b, H, n)$ of total degree~$6$ (box volume $X^4$, square probability $X^{-3}$, expected count $X^1$). Current determinant-method upper bounds (Heath-Brown, Salberger, Browning) give at best $O(X^{1+\varepsilon})$ or $O(X^{4/3})$, missing the required explicit constant $c \cdot N_5 \asymp X / \log^2 X$ by at least $\log^2 X$.
+  \item \emph{Direct $F_1(2,2)$ divisor descent ($w\bar w - u\bar u = 2$):} By Theorem~\ref{thm:rigidity} and~\eqref{eq:id_sel2}, the interior sector $\mathrm{IB} + \mathrm{BI}$ in $n \equiv 5 \pmod 8$ equals $4(\#\mathrm{PE}_5 + \#\mathrm{EP}_5)$ identically. Consequently, any divisor-sum upper bound on $\mathrm{IB} + \mathrm{BI}$ below $4(P_{1,5} + P_{2,5})$ is directly equivalent to proving $\#\mathrm{PP}_5 > 0$, explaining precisely how the parity barrier re-emerges inside $F_1(2,2)$ descent.
+\end{enumerate}
+
+\section{Formal Verification in Lean~4}
+
+All $25$ algebraic, arithmetic, and conditional reduction theorems of this paper are formally verified in \texttt{FreySelmerBhargavaHo.lean} against Mathlib \texttt{v4.32.2} (compiling with exit code $0$, zero warnings, zero \texttt{sorry}, and standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only; the 13th sorry-free Lean~4 module of our research series). Table~\ref{tab:lean} summarizes the verified blocks. In particular, using Mathlib's concrete \texttt{Nat.Prime} predicate via
+\[
+  \mathrm{TwinPrimesMod8Five} := \{p \in \mathbb{N} : \mathrm{Nat.Prime}\ p \wedge \mathrm{Nat.Prime}\ (p+2) \wedge p \bmod 8 = 5\},
+\]
+Theorem~25 (\texttt{twin\_prime\_conjecture\_conditional\_BH\_EH}) proves \texttt{Set.Infinite TwinPrimesMod8Five} from any real margin $c_{\mathrm{BH}} < c_{\mathrm{EH}}$ on arbitrarily large windows in $n \equiv 5 \pmod 8$.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Summary of the $25$ Lean~4 theorems formally verified in \texttt{FreySelmerBhargavaHo.lean} (0 \texttt{sorry}, 0 warnings, standard axioms).}
+\label{tab:lean}
+\begin{tabular}{@{}llp{10.6cm}@{}}
+\toprule
+Block & Theorems & Formalized statements \\
+\midrule
+I & Thms.\ 1--6 & Weierstrass $E^{(n)}$, $(I, J)$ of $f_d$, $\Delta = 442\,368\,n^2(n+2)^2$, $\mathcal{V}_{\mathrm{Frey}}$, $\mathrm{SL}_2(\mathbb{Z})$ invariance \\
+II & Thms.\ 7--9 & Cremona syzygy $27R^2$, complete Frey factorization~\eqref{eq:syzygy_fact}, root differences $48an, 48a(n+2)$ \\
+III & Thms.\ 10--13 & $\left(\frac{2}{n}\right)\left(\frac{-2}{n+2}\right)=1$, $\mathrm{PE}$/$\mathrm{EP}$ Legendre cancellations in $n \equiv 5 \pmod 8$, $\left(\frac{2(n+2)}{p}\right)=1$ \\
+IV & Thms.\ 14--21 & Partition identities, exact $|\mathrm{Sel}_2|$ and $s_2$ identities, TPC reductions ($u \le 3$ and $u \le 4$) \\
+V & Thms.\ 22--25 & \texttt{Set.Infinite TwinPrimesMod8Five} conditionally via $|\mathrm{Sel}_2|$, $s_2$, and $(c_{\mathrm{BH}} < c_{\mathrm{EH}})$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+\bibitem{Alpoge2020} L.~Alp\"oge, \emph{The average number of integral points on elliptic curves is bounded}, Ph.D.\ thesis, Princeton University (2020).
+\bibitem{Arzeno2026P1} L.~Arzeno, \emph{Equilibrium of the determinant, spectral constant $C_{\mathrm{diag}}$, and obstructions}, Zenodo (2026), \texttt{doi:10.5281/zenodo.24697941}.
+\bibitem{Arzeno2026P6} L.~Arzeno, \emph{Primorial-blocked quasimodular zeros, phase horizons, and an unconditional band gap in $r(p+2)$ via Wu's double sieve}, Zenodo (2026), \texttt{doi:10.5281/zenodo.24716825}.
+\bibitem{Arzeno2026P7} L.~Arzeno, \emph{The discrete twin-prime Dirac operator: Liouville chirality, cubic spectral isolation, and Perron--Frobenius amplification}, Zenodo (2026), \texttt{doi:10.5281/zenodo.24720040}.
+\bibitem{Arzeno2026P8} L.~Arzeno, \emph{Unconditional refinements of Proposition $(1-a)$ via Lichtman's dispersion estimates, multi-profile fractional bounds for $H_2$, and rational shifted convolutions for $r(n)$}, Zenodo (2026), \texttt{doi:10.5281/zenodo.24724233}.
+\bibitem{BhargavaHo2016} M.~Bhargava and W.~Ho, \emph{Coregular spaces and genus one curves}, Camb.\ J.\ Math.\ \textbf{4} (2016), 1--119.
+\bibitem{BhargavaShankar2015} M.~Bhargava and A.~Shankar, \emph{Binary quartic forms having bounded invariants, and the boundedness of the average rank of elliptic curves}, Ann.\ of Math.\ \textbf{181} (2015), 191--242.
+\bibitem{BFI1986} E.~Bombieri, J.~Friedlander, and H.~Iwaniec, \emph{Primes in arithmetic progressions to large moduli}, Acta Math.\ \textbf{156} (1986), 203--251.
+\bibitem{Cremona1999} J.~E.~Cremona, \emph{Reduction of binary cubic and quartic forms}, LMS J.\ Comput.\ Math.\ \textbf{2} (1999), 64--94.
+\bibitem{Dokchitser2010} T.~Dokchitser and V.~Dokchitser, \emph{On the Birch--Swinnerton-Dyer quotients modulo squares}, Ann.\ of Math.\ \textbf{172} (2010), 567--596.
+\bibitem{HeathBrown1994} D.~R.~Heath-Brown, \emph{The size of Selmer groups for the congruent number problem, II}, Invent.\ Math.\ \textbf{118} (1994), 331--370.
+\bibitem{Kane2013} D.~Kane, \emph{On the ranks of the $2$-Selmer groups of twists of a given elliptic curve}, Algebra Number Theory \textbf{7} (2013), 1253--1279.
+\bibitem{Lichtman2023} J.~D.~Lichtman (with an appendix by S.~Drappeau), \emph{Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier}, \texttt{arXiv:2309.08522} (2023).
+\bibitem{Hatley2009} J.~Hatley, \emph{On the rank of the elliptic curve $y^2 = x(x-p)(x-2)$}, \texttt{arXiv:0909.1614} (2009).
+\bibitem{Joshi2025} K.~Joshi, \emph{On the analytic rank of the twin prime elliptic curve $y^2 = x(x-2)(x-p)$}, \texttt{arXiv:2508.12340} (2025).
+\bibitem{QiuZhang2001} D.~Qiu and X.~Zhang, \emph{Mordell--Weil groups and Selmer groups of two types of elliptic curves}, \texttt{arXiv:math/0103243} (2001).
+\bibitem{Smith2022} A.~Smith, \emph{The distribution of $\ell^\infty$-Selmer groups in degree $\ell$ twist families}, \texttt{arXiv:2207.05674} (2022).
+\end{thebibliography}
+
+\end{document}
